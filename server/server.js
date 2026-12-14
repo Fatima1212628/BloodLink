@@ -5,7 +5,10 @@ const connectDB = require("./config/db");
 
 const app = express();
 
-// Needed on hosts like Render, so rate limiting sees the real visitor address
+// Connect to MongoDB (runs both locally and on Vercel serverless)
+connectDB();
+
+// Needed on hosts like Vercel/Render, so rate limiting sees the real visitor address
 app.set("trust proxy", 1);
 
 // CLIENT_URL can hold several addresses separated by commas
@@ -27,7 +30,9 @@ app.use((err, req, res, next) => {
   res.status(status).json({ message: err.message });
 });
 
-const PORT = process.env.PORT || 5000;
-connectDB().then(() => {
+if (process.env.NODE_ENV !== "production") {
+  const PORT = process.env.PORT || 5000;
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-});
+}
+
+module.exports = app;
