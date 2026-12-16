@@ -846,3 +846,9 @@ th {
     transition: none;
   }
 }
+/* FAQ */
+.faq { margin-top: 18px; display: grid; gap: 12px; }
+.faq details { border: 1px solid var(--line); border-radius: 16px; padding: 4px 18px; background: #fff; }
+.faq summary { cursor: pointer; font-weight: 700; padding: 14px 0; color: var(--ink); }
+.faq details[open] { background: var(--tint); }
+.faq details p { margin: 0 0 14px; color: var(--muted); }
